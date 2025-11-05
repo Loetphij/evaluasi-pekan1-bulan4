@@ -1,45 +1,40 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState } from 'react';
+import { View, Text, StyleSheet } from 'react-native';
+import ProductList from './android/app/src/components/ProductList';
+import AddButton from './android/app/src/components/AddButton';
+import AddProductModal from './android/app/src/components/AddProductModal';
+import { Product } from './android/app/src/data/Products';
+import { initialProducts } from './android/app/src/data/Products';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+const App: React.FC = () => {
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [modalVisible, setModalVisible] = useState(false);
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
-  );
-}
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+  const handleAddProduct = (newProduct: Product) => {
+    setProducts([...products, newProduct]);
+  };
 
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
+      <Text style={styles.header}>🛍️ Mini E-Commerce</Text>
+
+      <ProductList products={products} />
+
+      <AddButton onPress={() => setModalVisible(true)} />
+
+      <AddProductModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onAdd={handleAddProduct}
+        currentCount={products.length}
       />
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
+  container: { flex: 1, backgroundColor: '#f5f5f5', paddingTop: 40 },
+  header: { fontSize: 22, fontWeight: 'bold', textAlign: 'center', marginBottom: 10 },
 });
 
 export default App;
